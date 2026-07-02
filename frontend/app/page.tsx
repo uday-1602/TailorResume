@@ -8,8 +8,8 @@ import { TemplateStep } from "@/components/steps/TemplateStep";
 import { ProcessingStep, PipelineNode } from "@/components/steps/ProcessingStep";
 import { ResultStep } from "@/components/steps/ResultStep";
 import { ChatbotPopup } from "@/components/ChatbotPopup";
-
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8000';
+import { ErrorBoundary } from "@/components/ErrorBoundary";
+import { API_BASE_URL } from "@/lib/config";
 
 type Step = "upload" | "template" | "processing" | "result";
 
@@ -129,7 +129,13 @@ export default function Home() {
         }
       };
 
-      es.onerror = () => es.close();
+      es.onerror = () => {
+        es.close();
+        toast.error("Connection lost", {
+          description: "The pipeline stream disconnected. Please try again.",
+        });
+        setStep("template");
+      };
     },
     [updateNode]
   );
@@ -235,6 +241,7 @@ export default function Home() {
   const currentStepIdx = STEPS.indexOf(step);
 
   return (
+    <ErrorBoundary>
     <div className="min-h-screen bg-[#141313] flex flex-col">
       <Toaster position="top-right" richColors theme="dark" />
 
@@ -359,5 +366,6 @@ export default function Home() {
         )}
       </AnimatePresence>
     </div>
+    </ErrorBoundary>
   );
 }

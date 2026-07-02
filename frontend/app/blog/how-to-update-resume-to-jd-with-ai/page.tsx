@@ -13,6 +13,21 @@ export const metadata = {
     "ATS friendly resume",
     "AI career tools"
   ],
+  openGraph: {
+    title: "How to Update Your Resume to a JD with AI — TailorResume",
+    description:
+      "Stop getting filtered out by ATS. Learn how AI resume updaters tailor your resume to match any job description perfectly.",
+    url: "https://tailor-resume-xi.vercel.app/blog/how-to-update-resume-to-jd-with-ai",
+    siteName: "TailorResume",
+    locale: "en_US",
+    type: "article",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "How to Update Your Resume to a JD with AI — TailorResume",
+    description:
+      "Stop getting filtered out by ATS. Learn how AI resume updaters tailor your resume to match any job description perfectly.",
+  },
 };
 
 export default function BlogPost() {

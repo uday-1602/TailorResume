@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
+import { API_BASE_URL } from "@/lib/config";
 
 // Declare window typing for pdfjsLib
 declare global {
@@ -24,6 +25,7 @@ function PdfCanvasViewer({ url, zoom }: { url: string; zoom: number }) {
     let active = true;
     let renderTask: any = null;
     let pageObj: any = null;
+    let cleanupResize: (() => void) | null = null;
 
     const renderPage = async (page: any) => {
       const canvas = canvasRef.current;
@@ -124,7 +126,7 @@ function PdfCanvasViewer({ url, zoom }: { url: string; zoom: number }) {
         };
 
         window.addEventListener("resize", handleResize);
-        return () => {
+        cleanupResize = () => {
           window.removeEventListener("resize", handleResize);
         };
       } catch (err: any) {
@@ -140,6 +142,7 @@ function PdfCanvasViewer({ url, zoom }: { url: string; zoom: number }) {
 
     return () => {
       active = false;
+      if (cleanupResize) cleanupResize();
       if (renderTask) {
         renderTask.cancel();
       }
@@ -177,8 +180,6 @@ export function ResultStep({ jobId, onReIterate }: ResultStepProps) {
   const [downloading, setDownloading] = useState(false);
   const [pdfjsLoaded, setPdfjsLoaded] = useState(false);
   const [zoom, setZoom] = useState(1.0);
-
-  const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8000';
 
   const downloadUrl = jobId
     ? `${API_BASE_URL}/api/download/${jobId}`
