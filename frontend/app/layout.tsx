@@ -38,7 +38,7 @@ export const metadata: Metadata = {
       "Transform your resume to match job descriptions using advanced AI tailoring.",
   },
   verification: {
-    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || "google_verification_placeholder_code",
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || "8-5FLv0T4ldwOtKNuwG-4dr4yi71Yd87otf3XpC2acg",
     other: {
       "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION || "bing_verification_placeholder_code",
     },

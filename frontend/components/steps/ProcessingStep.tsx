@@ -75,7 +75,7 @@ export function ProcessingStep({ nodes, statusMessage }: ProcessingStepProps) {
           Tailoring Your Resume...
         </h1>
         <p className="font-['JetBrains_Mono'] text-[12px] text-[#8e9192] uppercase tracking-widest">
-          Neural Alignment Engine · LangGraph Pipeline
+          LangGraph Pipeline
         </p>
       </div>
 
